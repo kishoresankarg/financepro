@@ -35,6 +35,7 @@ const dashboardRoutes = require('./routes/dashboard');
 const incomeRoutes = require('./routes/income');
 const expenseRoutes = require('./routes/expense');
 const budgetRoutes = require('./routes/budget'); 
+const chatbotRoutes = require('./routes/chatbot');
  // Add this line
 const reportsRoutes = require('./routes/reports');
 // Use routes
@@ -42,8 +43,9 @@ app.use('/api/auth', authRoutes);
 app.use('/api', dashboardRoutes);
 app.use('/api', incomeRoutes);
 app.use('/api', expenseRoutes); // Add this line
-app.use('/api', reportsRoutes);
+app.use('/api/reports', reportsRoutes);
 app.use('/api', budgetRoutes);
+app.use('/api/chatbot', chatbotRoutes);
 
 // Test route
 app.get('/', (req, res) => {
